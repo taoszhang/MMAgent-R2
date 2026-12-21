@@ -1,0 +1,40 @@
+Third-party notices for MMAgent-R²
+==================================
+
+The code in this repository is distributed under the Apache License,
+Version 2.0. The full text is in LICENSE.
+
+Encyclopedic-VQA evaluation
+---------------------------
+File: eval/encyclopedic_vqa_eval/evaluation_utils.py
+Copyright 2026 The Google Research Authors.
+License: Apache-2.0
+Source: https://github.com/google-research/google-research/tree/master/encyclopedic_vqa
+
+The MMAgent-R² authors changed the vocabulary path and added support for
+a local BEM model and the EVQA_BEM_MODEL_PATH environment variable.
+
+BERT vocabulary
+---------------
+File: eval/encyclopedic_vqa_eval/vocab.txt
+Source: https://huggingface.co/google-bert/bert-base-uncased
+License: Apache-2.0
+
+The bundled vocabulary is the unmodified BERT base uncased vocabulary.
+
+Qwen chat template
+------------------
+File: configs/image_search_chat_template.jinja2
+Copyright: Alibaba Cloud Qwen Team
+License: Apache-2.0
+Source: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct
+
+The MMAgent-R² authors adapted the chat template for multimodal retrieval
+and the <search_call> tool format.
+
+Other materials
+---------------
+The model repositories contain separate terms for the fine-tuned weights
+and the original Qwen components. The code license does not grant rights
+to third-party datasets, images in the paper figures, or external models.
+Those materials remain subject to their respective terms.

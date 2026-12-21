@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mmagent-r2"
+version = "1.0.0"
+description = "MMAgent-R2: Learning to Rerank and Reject for Agentic mRAG — Standalone Inference, Retrieval & Evaluation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+    "torch>=2.5.0",
+    "transformers==4.57.3",
+    "accelerate>=1.0.0",
+    "pillow>=10.0.0",
+    "pyyaml>=6.0",
+    "requests>=2.31.0",
+    "tqdm>=4.66.0",
+    "numpy>=1.26.0,<2.3.0",
+]
+
+[project.optional-dependencies]
+vllm = ["vllm>=0.11.0", "qwen-vl-utils>=0.0.10"]
+retrieval = ["fastapi>=0.110.0", "uvicorn>=0.29.0", "pydantic>=2.6.0", "datasets>=2.19.0"]
+eval = ["word2number>=1.1"]
+bem = ["tensorflow>=2.18.0", "tensorflow-hub>=0.16.0", "tensorflow-text>=2.18.0", "scipy>=1.13.0"]
+all = [
+    "qwen-vl-utils>=0.0.10",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
+    "pydantic>=2.6.0",
+    "datasets>=2.19.0",
+    "word2number>=1.1",
+]
+
+[tool.setuptools]
+py-modules = ["inference"]

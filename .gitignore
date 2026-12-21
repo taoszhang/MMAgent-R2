@@ -1,0 +1,27 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Internal validation stays outside the release
+/tests/
+
+# Local model weights, retrieval indices & outputs (hosted on Hugging Face)
+checkpoints/
+outputs/
+results/
+data/
+*.safetensors
+*.index
+*.index.part*
+*.tar
+*.lmdb/
+*.memmap
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

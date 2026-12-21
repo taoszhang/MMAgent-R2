@@ -1,0 +1,57 @@
+# Tool configuration for MMAgent-R2 on MMHops (single or multi-image multi-hop VQA)
+tools:
+  - config:
+      batch_size: 5
+      image_max_pixels: 100352  # 256 * 28 * 28
+      image_min_pixels: 3136    # 4 * 28 * 28
+    tool_schema:
+      type: function
+      function:
+        name: image_search
+        description: Retrieve candidate images similar to a specific query image. Specify image_index to choose which query image to search for.
+        parameters:
+          type: object
+          properties:
+            image_index:
+              type: integer
+              description: The 1-based index of the query image to search for (e.g., 1 for the first image, 2 for the second)
+          required:
+            - image_index
+
+  - config:
+      batch_size: 5
+      max_rejections: 2
+      image_max_pixels: 100352
+      image_min_pixels: 3136
+    tool_schema:
+      type: function
+      function:
+        name: rerank
+        description: Select a matching entity from candidates or reject current batch to get more candidates.
+        parameters:
+          type: object
+          properties:
+            entity:
+              type: string
+              description: The entity name to select, or "False" to reject the current batch and get more candidates
+          required:
+            - entity
+
+  - config:
+      topk: 3
+      timeout: 30
+    tool_schema:
+      type: function
+      function:
+        name: text_search
+        description: Search the web for relevant information based on the given query.
+        parameters:
+          type: object
+          properties:
+            query_list:
+              type: array
+              items:
+                type: string
+              description: A list of search queries. The tool will return search results for each query.
+          required:
+            - query_list
